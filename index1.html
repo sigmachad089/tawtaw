@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Holiday Letter</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #031c15;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Georgia, serif;
+    overflow: hidden;
+}
+
+/* Background decorations */
+
+body::before {
+    content: "✦";
+    position: fixed;
+    top: 10%;
+    left: 15%;
+    color: #d5c6a5;
+    opacity: 0.4;
+}
+
+body::after {
+    content: "✧";
+    position: fixed;
+    bottom: 12%;
+    right: 18%;
+    color: #d5c6a5;
+    opacity: 0.4;
+}
+
+/* Main container */
+
+.scene {
+    width: min(90vw, 850px);
+    height: min(65vh, 520px);
+    min-height: 380px;
+    perspective: 1800px;
+    position: relative;
+}
+
+/* Entire card */
+
+.card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+/* Inside paper */
+
+.inside {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    background: #f4f0e5;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.25);
+}
+
+/* Left page */
+
+.left-page {
+    width: 50%;
+    background: #e9e3d5;
+    border-right: 1px solid #d0c8b8;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px;
+}
+
+.left-content {
+    max-width: 350px;
+}
+
+.left-content p {
+    color: #33291f;
+    font-size: clamp(13px, 1.6vw, 17px);
+    line-height: 1.7;
+}
+
+.left-content .signature {
+    margin-top: 25px;
+    font-style: italic;
+    font-size: 16px;
+}
+
+/* Right page */
+
+.right-page {
+    width: 50%;
+    background: #f4f0e5;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px;
+}
+
+.right-content {
+    max-width: 350px;
+}
+
+.right-content h1 {
+    font-size: clamp(24px, 3.2vw, 36px);
+    line-height: 1.05;
+    color: #261c16;
+    margin-bottom: 18px;
+}
+
+.right-content h1 span {
+    color: #a83d4b;
+    font-style: italic;
+}
+
+.right-content p {
+    font-size: clamp(14px, 1.7vw, 18px);
+    line-height: 1.5;
+    color: #40352b;
+}
+
+.arrow {
+    margin-top: 20px;
+    color: #a83d4b;
+    font-size: 35px;
+}
+
+/* Front cover */
+
+.cover {
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    left: 0;
+    top: 0;
+
+    background: #d9cdb9;
+    border: 1px solid #c6b99f;
+    border-radius: 10px 0 0 10px;
+
+    transform-origin: left center;
+    transform-style: preserve-3d;
+
+    transition: transform 1.4s cubic-bezier(.65,0,.35,1);
+
+    z-index: 5;
+    cursor: pointer;
+}
+
+/* Cover front design */
+
+.cover-front,
+.cover-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    padding: 25px;
+    text-align: center;
+}
+
+.cover-front {
+    background: #d9cdb9;
+    border-radius: 10px 0 0 10px;
+}
+
+.cover-front h2 {
+    color: #773b34;
+    font-size: clamp(25px, 4vw, 42px);
+    margin-bottom: 15px;
+}
+
+.cover-front p {
+    color: #725c49;
+    font-style: italic;
+    font-size: 15px;
+}
+
+.cover-decoration {
+    font-size: 45px;
+    margin-bottom: 25px;
+}
+
+/* Back of cover */
+
+.cover-back {
+    background: #e9e3d5;
+    transform: rotateY(180deg);
+    border-right: 1px solid #d0c8b8;
+    border-radius: 0;
+}
+
+/* Open animation */
+
+.card.open .cover {
+    transform: rotateY(-180deg);
+}
+
+/* Click interaction */
+
+.cover {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 600px) {
+
+    .scene {
+        width: 92vw;
+        height: 65vh;
+        min-height: 400px;
+    }
+
+    .left-page,
+    .right-page {
+        padding: 18px;
+    }
+
+    .left-content p {
+        font-size: 12px;
+    }
+
+    .left-content .signature {
+        font-size: 12px;
+    }
+
+    .right-content h1 {
+        font-size: 21px;
+    }
+
+    .right-content p {
+        font-size: 12px;
+    }
+
+    .cover-front h2 {
+        font-size: 24px;
+    }
+
+    .cover-front p {
+        font-size: 12px;
+    }
+
+    .cover-decoration {
+        font-size: 30px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" autoplay loop>
+    <source src="pasilyo.mp4" type="audio/mpeg">
+</audio>
+
+<div class="scene">
+
+    <div class="card" id="card">
+
+        <!-- Inside unfolded paper -->
+
+        <div class="inside">
+
+            <!-- Left page -->
+
+            <div class="left-page">
+
+                <div class="left-content">
+
+                    <p>
+                    TAE KA DI NAG KASYA LETTER KO <br>
+                    CLICK MO NALANG <a href="https://sigmachad089.github.io/christmas2/">TO</a>
+
+                    <br>
+                   <b><i> I miss you na loveyy </b></i>
+                    </p>
+
+                    <p class="signature">
+                        — Godi , alalay mong PWET
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Right page -->
+
+            <div class="right-page">
+
+                <div class="right-content">
+
+                    <h1>
+                        MERRY CHRISTMAS LOVEYYY
+                        <span>I LOVE YOUUU.</span>
+                    </h1>
+
+                    <p>
+                       <b><i>Small apppreciation letter<br> lang sayo for this year</i></b> <br>(click mo yung kabilang page).<br>
+                       <b>Thank you for being you.<b>
+                           <br> <br>
+                       <br> I MISS YOU MUCH LOVEYY KO❤️
+                    </p>
+
+                    <div class="arrow">↓</div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Folded front cover -->
+
+        <div class="cover" id="cover">
+
+            <div class="cover-front">
+
+                <div class="cover-decoration">🎄</div>
+
+                <h2>
+                    Merry<br>Christmas <br>
+                </h2>
+
+                <p>
+                    pindutin mo to
+                </p>
+
+                <p style="margin-top: 30px;">
+                    PWET
+                </p>
+
+            </div>
+
+            <div class="cover-back">
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const card = document.getElementById("card");
+const cover = document.getElementById("cover");
+
+// Open and close letter
+
+cover.addEventListener("click", function() {
+
+    card.classList.toggle("open");
+
+});
+
+// Background music
+
+const bgMusic = document.getElementById("bgMusic");
+
+bgMusic.volume = 0.5;
+
+// Attempt autoplay when website loads
+
+window.addEventListener("load", function() {
+
+    bgMusic.play().catch(() => {
+
+        // If autoplay is blocked, play on first user interaction
+
+        document.addEventListener("click", function() {
+            bgMusic.play();
+        }, { once: true });
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
